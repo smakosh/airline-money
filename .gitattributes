@@ -1,0 +1,5 @@
+* text=auto
+*.csv text eol=lf
+*.xlsx binary
+output/** linguist-generated
+index.html linguist-generated

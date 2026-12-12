@@ -1,0 +1,298 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NAS | Methodology</title><style>:root {
+  color-scheme:light dark;
+  --paper:light-dark(#fafaf7,#10161e);
+  --layer:light-dark(#f0f2f2,#19222e);
+  --ink:light-dark(#12253b,#eff3f8);
+  --quiet:light-dark(#506070,#afbdcb);
+  --line:light-dark(#cfd6dd,#3c4956);
+  --blue:light-dark(#1250be,#7eb5ff);
+  --gold:light-dark(#955205,#f2b364);
+  --warning:light-dark(#ae3433,#ff9792);
+  --dim:light-dark(#e8ecf1,#273340);
+  --s:4px;
+  --sm:8px;
+  --md:12px;
+  --lg:16px;
+  --xl:24px;
+  --xxl:32px;
+  --section:48px;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --display:Georgia,"Times New Roman",serif;
+  --mono:ui-monospace,"SFMono-Regular",Menlo,monospace;
+}
+*{box-sizing:border-box}
+body{max-width:1184px;margin:auto;padding:20px clamp(14px,3vw,40px) 60px;font:16px/1.55 var(--sans);background:var(--paper);color:var(--ink);font-variant-numeric:tabular-nums}
+nav,.row{display:flex;align-items:center;gap:12px 20px;flex-wrap:wrap}
+nav{padding-bottom:16px;border-bottom:2px solid var(--ink);font-size:14px}
+nav strong{margin-right:auto;letter-spacing:1px}
+nav a[aria-current]{color:var(--ink);font-weight:600;text-decoration:none}
+a{color:var(--blue);text-underline-offset:3px}
+h1,h2{font:normal clamp(30px,4.2vw,50px)/1.1 var(--display);letter-spacing:-.03em;margin:28px 0 16px}
+h2{font-size:29px}
+h3{margin:24px 0 8px}
+article{max-width:920px;margin:auto}
+article p,li{max-width:80ch}
+li+li{margin-top:10px}
+p,small{color:var(--quiet)}
+p strong{color:var(--ink)}
+.grid{overflow:auto;max-height:68vh;max-width:100%;margin:12px 0 22px;border-block:1px solid var(--line)}
+table{width:100%;font-size:14px;border-spacing:0;text-align:right;white-space:nowrap}
+td,th{padding:9px 12px;border-bottom:1px solid var(--line)}
+th{background:var(--layer);color:var(--ink);top:0;position:sticky;z-index:2}
+th:first-child,td:first-child{text-align:left;left:0;position:sticky}
+td:first-child{background:var(--paper);z-index:1}
+th:first-child{z-index:3;max-width:50vw;white-space:normal}
+tbody tr:hover td{background:var(--dim)}
+td:first-child{max-width:46vw;white-space:normal;overflow-wrap:anywhere}
+select,input{font:inherit;padding:8px 12px;border:1px solid var(--line);border-radius:6px;color:var(--ink);background:var(--layer);max-width:100%}
+select{font-weight:600}
+summary{cursor:pointer;padding:9px 0;overflow-wrap:anywhere}
+summary:hover{color:var(--blue)}
+details{border-bottom:1px solid var(--line)}
+pre{font:13px/1.6 var(--mono);max-height:60vh;overflow:auto;background:var(--layer);padding:16px;tab-size:4}
+p code{overflow-wrap:anywhere;font-size:14px}
+.formula{color:var(--blue);cursor:help}
+.download{font-weight:600}
+a:hover{color:var(--gold)}
+.eyebrow{font:600 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--quiet)}
+.index{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(345px,100%),1fr));gap:10px 24px}
+.entry{padding-block:12px 20px;border-bottom:1px solid var(--line)}
+.entry a{font:24px var(--display)}
+.entry p{margin:6px 0 0}
+.row input{flex:1;min-width:120px}
+.row .download{margin-left:auto}
+article table{font-size:13px}
+article th,article td{padding:8px}
+article h1{max-width:26ch}
+.summary{line-height:1.55}
+.row+section h2{margin-top:22px}
+ @media(max-width:640px){nav strong{width:100%}
+nav{gap:7px 14px}
+table{font-size:13px}
+td,th{padding:8px}
+}
+</style><body><nav><strong>NAS &nbsp; / &nbsp; OSLO BØRS</strong><a href="index.html">Files</a><a href="report.html">Report</a><a href="workbook.html">Workbook</a><a href="methodology.html" aria-current="page">Methodology</a><a href="https://github.com/smakosh/airline-money">GitHub ↗</a></nav><main><article><h1>Can flight data predict Norwegian Air Shuttle earnings?</h1>
+<p><strong>Revenue was close. The evidence does not justify an options trade.</strong> The model estimated group sales more accurately than the later analyst consensus in six of seven quarters. It was closer on basic earnings per share (EPS) twice. Its predicted EPS surprise matched the direction of the stock at the close three times.</p>
+<p><a href="report.html">Interactive report</a> · <a href="workbook.html">Browse the workbook</a> · <a href="NAS.xlsx">Excel download</a> · <a href="index.html">All study files</a> · <a href="audit.txt">Audit</a></p>
+<p>The study covers Oslo-listed Norwegian Air Shuttle ASA (NAS), including Widerøe. I chose NAS because it publishes monthly traffic and preliminary yields, dated analyst estimates, and segment costs. <a href="https://live.euronext.com/en/markets/oslo/stock-options/list">Euronext lists equity options in Oslo</a>. This study checks the information needed for a trading hypothesis. It contains no trade, live forecast or simulated option profit.</p>
+<h2>The seven quarters</h2>
+<p>The study uses 2024 as seasonal history, the first year with Widerøe in the group. The test period runs from Q1 2025 through the most recent earnings release available on 12 December 2026. <a href="https://www.eurocontrol.int/Economics/DailyTrafficVariation-AOs.html">EUROCONTROL</a> counts 274,357 Norwegian and 210,476 Widerøe flights in these seven quarters. These are flights tracked under instrument flight rules (IFR). They can include non-passenger operations and coverage may differ from the airline's scheduled flights.</p>
+<p>Each pair is <strong>model / reported</strong>. Fare means NOK of Norwegian ticket income per passenger, excluding extras. Passenger income includes extras and Widerøe public service payments. It, fuel expense and operating profit (EBIT) are group amounts in millions of NOK. Basic EPS is in NOK per share. Days measure the lead from the last monthly traffic release to earnings.</p>
+<div class="grid"><table>
+<thead>
+<tr>
+<th>Period</th>
+<th style="text-align: right;">Flights</th>
+<th style="text-align: right;">Days</th>
+<th style="text-align: right;">Fare</th>
+<th style="text-align: right;">Passenger income</th>
+<th style="text-align: right;">Fuel</th>
+<th style="text-align: right;">EBIT</th>
+<th style="text-align: right;">EPS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2025 Q1</td>
+<td style="text-align: right;">57,884</td>
+<td style="text-align: right;">34</td>
+<td style="text-align: right;">971 / 948</td>
+<td style="text-align: right;">6,312 / 6,302</td>
+<td style="text-align: right;">1,845 / 1,968</td>
+<td style="text-align: right;">-919 / -611</td>
+<td style="text-align: right;">-0.887 / -0.82</td>
+</tr>
+<tr>
+<td>2025 Q2</td>
+<td style="text-align: right;">73,024</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">1,074 / 1,066</td>
+<td style="text-align: right;">10,017 / 10,034</td>
+<td style="text-align: right;">2,490 / 2,576</td>
+<td style="text-align: right;">1,625 / 1,250</td>
+<td style="text-align: right;">1.160 / 0.91</td>
+</tr>
+<tr>
+<td>2025 Q3</td>
+<td style="text-align: right;">76,851</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">1,180 / 1,183</td>
+<td style="text-align: right;">12,015 / 11,993</td>
+<td style="text-align: right;">2,844 / 2,918</td>
+<td style="text-align: right;">2,954 / 3,071</td>
+<td style="text-align: right;">2.128 / 2.42</td>
+</tr>
+<tr>
+<td>2025 Q4</td>
+<td style="text-align: right;">64,827</td>
+<td style="text-align: right;">37</td>
+<td style="text-align: right;">1,052 / 1,047</td>
+<td style="text-align: right;">8,192 / 8,206</td>
+<td style="text-align: right;">2,060 / 2,112</td>
+<td style="text-align: right;">587 / 21</td>
+<td style="text-align: right;">0.301 / -0.02</td>
+</tr>
+<tr>
+<td>2026 Q1</td>
+<td style="text-align: right;">56,697</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">992 / 987</td>
+<td style="text-align: right;">6,634 / 6,644</td>
+<td style="text-align: right;">1,950 / 1,533</td>
+<td style="text-align: right;">-1,021 / -220</td>
+<td style="text-align: right;">-0.899 / -0.34</td>
+</tr>
+<tr>
+<td>2026 Q2</td>
+<td style="text-align: right;">76,446</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">1,041 / 1,035</td>
+<td style="text-align: right;">10,186 / 10,161</td>
+<td style="text-align: right;">3,131 / 3,434</td>
+<td style="text-align: right;">-88 / -603</td>
+<td style="text-align: right;">-0.242 / -0.53</td>
+</tr>
+<tr>
+<td>2026 Q3</td>
+<td style="text-align: right;">79,104</td>
+<td style="text-align: right;">22</td>
+<td style="text-align: right;">1,177 / 1,159</td>
+<td style="text-align: right;">12,497 / 12,474</td>
+<td style="text-align: right;">3,565 / 3,134</td>
+<td style="text-align: right;">2,308 / 2,728</td>
+<td style="text-align: right;">1.595 / 1.75</td>
+</tr>
+</tbody>
+</table></div>
+<p>For <a href="https://www.norwegian.com/globalassets/ip/documents/about-us/company/investor-relations/reports-and-presentations/quarterly-results/2026/norwegian-q3-2026-report.pdf">Q3 2026</a>, the estimate was high by NOK 16.9m on total revenue, NOK 430.5m on fuel and NOK 6.8m on other costs. That put EBIT NOK 420.5m too low. Passenger income per tracked flight was NOK 157,981 estimated and NOK 157,691 reported. Fuel per flight was NOK 45,061 estimated and NOK 39,619 reported. These ratios divide group totals by tracked movements. They do not measure profitability on individual routes.</p>
+<h2>Accuracy against published expectations</h2>
+<p>The benchmarks are Norwegian's <a href="https://www.norwegian.com/en/about/company/investor-relations/reports-and-presentations/">first published results</a> and <a href="https://www.norwegian.com/en/about/company/investor-relations/analysts/">pre-release analyst estimates</a>. The analyst sheets give a Norwegian segment fuel estimate only. Operating costs equal revenue less EBIT in both benchmarks. Each quarter has equal weight. Percentages are mean absolute percentage errors. Earnings measures use mean absolute errors because their signs change and some results are near zero.</p>
+<div class="grid"><table>
+<thead>
+<tr>
+<th>Measure</th>
+<th style="text-align: right;">Model error</th>
+<th style="text-align: right;">Consensus error</th>
+<th style="text-align: right;">Model closer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Norwegian mean fare</td>
+<td style="text-align: right;">0.94%</td>
+<td style="text-align: right;">Unavailable</td>
+<td style="text-align: right;"></td>
+</tr>
+<tr>
+<td>Norwegian ticket revenue</td>
+<td style="text-align: right;">0.99%</td>
+<td style="text-align: right;">1.35%</td>
+<td style="text-align: right;">5/7</td>
+</tr>
+<tr>
+<td>Group passenger income with extras</td>
+<td style="text-align: right;">0.18%</td>
+<td style="text-align: right;">Unavailable</td>
+<td style="text-align: right;"></td>
+</tr>
+<tr>
+<td>Group revenue</td>
+<td style="text-align: right;">0.22%</td>
+<td style="text-align: right;">0.83%</td>
+<td style="text-align: right;">6/7</td>
+</tr>
+<tr>
+<td>Group fuel tonnes</td>
+<td style="text-align: right;">0.33%</td>
+<td style="text-align: right;">Unavailable</td>
+<td style="text-align: right;"></td>
+</tr>
+<tr>
+<td>Group fuel expense</td>
+<td style="text-align: right;">9.19%</td>
+<td style="text-align: right;">Unavailable</td>
+<td style="text-align: right;"></td>
+</tr>
+<tr>
+<td>Norwegian fuel expense</td>
+<td style="text-align: right;">9.67%</td>
+<td style="text-align: right;">7.91%</td>
+<td style="text-align: right;">4/7</td>
+</tr>
+<tr>
+<td>Operating costs</td>
+<td style="text-align: right;">5.36%</td>
+<td style="text-align: right;">4.09%</td>
+<td style="text-align: right;">2/7</td>
+</tr>
+<tr>
+<td>Operating profit</td>
+<td style="text-align: right;">NOK 443.1m</td>
+<td style="text-align: right;">NOK 320.9m</td>
+<td style="text-align: right;">2/7</td>
+</tr>
+<tr>
+<td>Profit before tax</td>
+<td style="text-align: right;">NOK 427.1m</td>
+<td style="text-align: right;">NOK 289.3m</td>
+<td style="text-align: right;">1/7</td>
+</tr>
+<tr>
+<td>Net income</td>
+<td style="text-align: right;">NOK 294.5m</td>
+<td style="text-align: right;">NOK 192.9m</td>
+<td style="text-align: right;">3/7</td>
+</tr>
+<tr>
+<td>Basic EPS</td>
+<td style="text-align: right;">NOK 0.276</td>
+<td style="text-align: right;">NOK 0.177</td>
+<td style="text-align: right;">2/7</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>What did flights add?</strong> Repeating last year's revenue gave 4.89% error. Updating flight counts alone gave 4.43%. Two calendar days after quarter end, combining counts with the first two monthly reports reduced revenue error from 2.19% to 1.92%. EPS error rose from NOK 0.290 to 0.297. Once all three reports arrived, revenue error was 0.22% with or without counts. Substituting model revenue into consensus costs reduced EBIT error only from NOK 320.9m to NOK 311.7m.</p>
+<p><strong>What did the market do?</strong> For each release, predict an upside surprise if model EPS exceeds consensus. Compare that call with actual EPS minus consensus and with the sign of the <a href="https://live.euronext.com/en/popout-page/getHistoricalPrice/NO0010196140-XOSL">Euronext</a> move from the prior trading close to the release-day open and close. The call got 4/7 EPS surprises, 2/7 opens and 3/7 closes right. Simply expecting a beat got 6/7 surprises right. Even knowing the actual EPS surprise would have called only four closes correctly. In Q3 2025, EPS beat by NOK 0.18 and NAS opened up 3.55% but closed down 4.89%. Revenue surprise direction was correct 6/7 times and matched 4/7 closes.</p>
+<p>These are unadjusted share price changes. Other news and market moves can affect them. There is no matched historical option chain in this study. Without dated strike, expiry, bid, ask, liquidity, implied volatility and execution costs, neither returns nor an exploitable edge have been established. Seven reports from one company are too few to establish reliability. Future validation would require frozen forecasts and quotes before releases and untouched outcomes.</p>
+<h2>Timing and assumptions</h2>
+<p>This is a <strong>retrospective reconstruction</strong>. The design was developed with results visible. Source files were gathered after the events. Their dates constrain the calculations, but later revisions to traffic, FX, share prices or consensus cannot be ruled out. The analyst date is the one printed on the PDF. Exact time of first public access is unverified. Daily counts are assumed available by day two. The historical archive cannot prove that assumption.</p>
+<ul>
+<li>The <a href="cutoffs.csv">date ledger</a> records each cutoff, prior earnings, latest fuel issue, analyst date and reference close. The main model uses all three traffic releases. The early model has only the first two. Both omit the current financial results and later disclosures. Fuel publications, events and exchange rates must predate the cutoff. Same-day traffic is included once released. The forecast never takes consensus or market prices as inputs. Comparing it to consensus starts only once consensus is available.</li>
+<li>For the missing third month, scale the same month last year by each operator's flight growth. Adjust its yield by growth in the first two months' average yields and retain the prior emissions intensity. The comparison without flight counts instead uses available seat kilometres (ASK) to scale traffic, Widerøe fuel and movement expenses.</li>
+<li><a href="https://www.norwegian.com/globalassets/ip/documents/about-us/company/investor-relations/reports-and-presentations/monthly-traffic-figures/2026/traffic-report-september-2026.pdf#page=3">Monthly yields</a> multiplied by revenue passenger kilometres (RPK) estimate income including extras. Add the previous year's same-quarter other revenue. Estimate Norwegian's fare by subtracting last year's same-quarter extras per passenger. For comparison, divide segment ticket revenue by reported passenger count, which is rounded. This is airline income per passenger. Retail quotes and individual bookings were unavailable. For Widerøe, <a href="https://www.regjeringen.no/contentassets/f716b48aa109461487144d6129ca1778/oe-rapport-2025-62-statens-kjop-av-flyruter-i-sor-norge-2558666.pdf#page=16">government table 2-4</a> gives 14 directional route averages of NOK 734 to 939 for the year to March 2025, excluding taxes and specified fees. Those prices are an independent check only.</li>
+<li>Multiply Norwegian's reported grams of CO₂ per RPK by RPK, then convert to fuel using <a href="https://www.eurocontrol.int/sites/default/files/2023-08/eurocontrol-think-paper-21-long-haul-decarb.pdf#page=18">3.16 kg of CO₂ per kg of fuel</a>. For Widerøe use same-quarter tonnes per flight a year ago. Use simple averages of <a href="../data/jet.csv">sampled jet fuel prices</a> from EUROCONTROL and <a href="https://www.norges-bank.no/en/topics/Statistics/exchange_rates/?tab=api">Norges Bank</a> daily NOK per USD. Convert with <a href="https://www.eurocontrol.int/sites/default/files/2024-05/eurocontrol-standard-inputs-economic-analyses-ed-10.pdf#page=13">325.33 US gallons per tonne</a>. Blend each operator's latest disclosed hedge share and price with the market price. When coverage is in tonnes, divide by estimated usage. Add the median prior gap between booked cost per tonne and this blend, over up to four quarters starting Q4 2024. The gap absorbs charges and differences between sampled and paid prices.</li>
+<li>Apply same-quarter prior-year airport, handling and maintenance costs per flight. Carry payroll, other operating expenses, below-EBIT financing and joint venture effects, signed perpetual bond charges and share count from the last quarter. Use trailing four-quarter mean aircraft leases, depreciation and amortisation. Assume zero other losses except the <a href="https://www.mfn.se/ob/a/norwegian-air-shuttle/nas-supreme-court-decide-not-to-admit-eu-ets-appeal-b4e77596">NOK 730m charge announced on 25 June 2026</a>. Apply a simplified <a href="https://www.skatteetaten.no/en/rates/general-income/?year=2026">22% tax rate</a> to profits and losses. Actual tax recognition and currency revaluations can differ materially.</li>
+</ul>
+<h3>Sensitivity after seeing the results</h3>
+<p>The <a href="timing_cases.csv">timing cases</a> move the physical fuel price window earlier by 0, 15, 30 or 45 days, while keeping hedge settlement tied to the current quarter and recomputing prior cost gaps. At 30 days, fuel error fell from 9.19% to 3.21% and EPS error fell to NOK 0.175 versus NOK 0.177 for analysts. Omitting one quarter at a time changes the EPS advantage from a loss of NOK 0.050 to a gain of NOK 0.051. The 45-day case had the lowest overall EPS error at NOK 0.172.</p>
+<p>The <a href="timing_by_year.csv">year split</a> shows why the sample matters. The 15-day case had the lowest fuel error in 2025 at 3.63%, narrowly ahead of 3.65% with no lag. Applying 15 days to the three 2026 quarters gave 8.56% fuel error and EPS error of NOK 0.187 versus NOK 0.260 for analysts. All three 2026 reports beat consensus. This split was chosen after inspection.</p>
+<p>A separate scenario estimates the effect of currency moves on operating losses using a regression through zero on the four preceding quarter-end changes in NOK per USD. It removes the quantified legal charge from historical losses. With a 30-day fuel lag, EBIT error fell to NOK 237.2m, while EPS error rose to NOK 0.208. These are exploratory sensitivities. The actual contract terms are unknown.</p>
+<h2>Reproduce the study</h2>
+<p>For an offline copy, <a href="https://smakosh.github.io/airline-money/output/NAS-study.zip">download the study</a>, unpack it and open <code>index.html</code>. The Excel workbook links the Traffic and Flight counts sheets to Bridge and Accuracy. Blue input values on Bridge can be edited. The other tables, including the scenario summaries, are snapshots. The Python calculation is authoritative for changing all assumptions.</p>
+<p>Run the following from the project directory with Python 3.11 or later. Building the interactive report and CSV results uses only the standard library and the included cleaned data.</p>
+<pre><code class="language-sh">python3 scripts/study.py
+</code></pre>
+<p>To rebuild the workbook and check the report with a local Chrome installation, use the optional dependencies. The formula verifier uses Node and HyperFormula 3.5.0.</p>
+<pre><code class="language-sh">python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python scripts/study.py --excel
+.venv/bin/python scripts/previews.py
+.venv/bin/python design_system/tools/review.py
+npm install --prefix raw/verify --no-fund --no-audit --ignore-scripts --save-exact hyperformula@3.5.0
+NODE_PATH=&quot;$PWD/raw/verify/node_modules&quot; .venv/bin/python scripts/check_book.py
+</code></pre>
+<p>GitHub Pages serves the static files at the root of <code>main</code>. The report, workbook preview, methods and archive are generated from the same inputs. Share price comparisons use <a href="../data/reactions.csv">seven calculated changes</a> from the previous close to the open and close on earnings day. The underlying <a href="https://www.euronext.com/en/terms-use">Euronext market data</a> stay in the local archive. Source documents and data remain subject to the respective providers’ terms.</p>
+<p><a href="estimates.csv">Estimates</a> hold the individual predictions, results and signed errors. <a href="metrics.csv">Metrics</a> hold equal-weight absolute errors, bias, percentage errors, wins and ranges after omitting one quarter. <a href="drivers.csv">Inputs</a>, <a href="market.csv">market reactions</a>, <a href="signals.csv">signal counts</a> and <a href="results.json">full precision data</a> support the report. Money is in NOK million, except per-passenger, per-flight and per-share figures in NOK. Fuel volume is in thousands of tonnes. The suffixes <code>_n</code> and <code>_w</code> refer to Norwegian and Widerøe respectively.</p>
+<h3>Source checks and handoff</h3>
+<p>The <a href="../data/archive.csv">source manifest</a> covers 156 archived originals with SHA-256 checksums. The large raw cache stays in the original workspace. The portable ZIP contains the cleaned inputs, scripts, report and workbook. The following extra checks require the original cache and Poppler's pdftotext.</p>
+<pre><code class="language-sh">.venv/bin/python scripts/archive.py --verify
+.venv/bin/python scripts/extract.py
+.venv/bin/python scripts/study.py --excel
+.venv/bin/python scripts/audit.py
+</code></pre>
+<ul>
+<li><a href="../data/filings.csv">Filing timestamps and attachments</a> come from Norwegian's media pages. All seven result sets match the investor-relations copies. The August 2025 traffic figures were read visually from the PDF. Q1 2024 fuel tonnes come from the Q2 half-year total less Q2, available before the first test.</li>
+<li>The Q2 and Q3 2024 statements include joint venture losses above EBIT. Q3 2024 shows NOK 1,443.8m for leases and depreciation on the statement and NOK 1,444.6m in the segment and quarterly notes. The former feeds the model. The latter reconciles reported EBIT. Preserve the original releases instead of replacing them with later comparative figures.</li>
+<li>The archive uses <a href="../data/sources.csv">EUROCONTROL operator data, central bank rates and exchange prices</a>. The 1,420 overlapping prior-year operator-day comparisons match. Jet price observations were transcribed from 47 dated issues using the publication date separately from the price observation. The September 25, 2026 quote is dated October 2 for availability, excluding it from the early estimate on October 2. The Euronext table was captured with the unadjusted setting starting 1 January 2025. The cleaned series ends 30 October 2026.</li>
+<li>The program reruns with unavailable observations removed and verifies that the forecast remains identical. It also reruns the count-free model after removing every count. The workbook verifier recalculates 498 formulas independently and checks that raising the jet price lowers EPS. The browser check covers both system themes and widths from 320 to 3,440 pixels.</li>
+</ul></article></main></body></html>

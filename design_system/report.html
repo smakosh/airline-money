@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Norwegian Air Shuttle | Seven earnings releases</title>
+<meta name="description" content="I tested 484,833 flights against seven Norwegian Air Shuttle earnings releases. Compare the forecasts, analyst estimates and reported results.">
+<link rel="canonical" href="https://smakosh.github.io/airline-money/">
+<meta property="og:title" content="Can flight data predict airline earnings?">
+<meta property="og:description" content="Explore 484,833 flights, seven earnings releases and the gap between predicting revenue and predicting profit.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://smakosh.github.io/airline-money/">
+<meta property="og:image" content="https://smakosh.github.io/airline-money/output/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+@tokens
+*{box-sizing:border-box}
+body{margin:0 auto;padding:0 var(--xxl);max-width:1184px;color:var(--ink);background:var(--paper);font:16px/1.5 var(--sans);font-variant-numeric:tabular-nums}
+p,h1,h2,h3,figure{margin:0}
+header,footer,.between{display:flex;align-items:center;justify-content:space-between;gap:var(--lg);flex-wrap:wrap}
+header{padding:var(--xl) 0;border-bottom:2px solid var(--ink)}
+nav{display:flex;flex-wrap:wrap;gap:var(--sm) var(--lg);font:500 14px var(--sans);text-transform:none;letter-spacing:normal}
+footer{padding:var(--xxl) 0 var(--section);border-top:1px solid var(--line);font-size:13px;color:var(--quiet)}
+a{color:var(--blue);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+.tag,header{font:600 12px/1.45 var(--mono);letter-spacing:.085em;text-transform:uppercase}
+.tag{color:var(--quiet)}
+header span:first-child{display:flex;align-items:center;gap:var(--md)}
+.mark{width:24px;height:20px;display:inline-block;background:linear-gradient(to bottom,var(--blue) 0 20%,transparent 20% 40%,var(--ink) 40% 60%,transparent 60% 80%,var(--gold) 80%);transform:skewX(-20deg);margin:0 var(--s)}
+.top{display:grid;grid-template-columns:1.55fr 1fr;align-items:end;gap:var(--xxl);padding:var(--section) 0 var(--xxl)}
+h1,h2{font-family:var(--display);font-weight:400;text-wrap:balance;letter-spacing:-.032em}
+h1{font-size:clamp(38px,4.4vw,60px);line-height:1.06}
+h2{font-size:clamp(29px,3vw,38px);line-height:1.11}
+h3{font-size:18px;line-height:1.35;letter-spacing:-.015em}
+.top p{color:var(--quiet);font-size:17px}
+.top b,.red{color:var(--warning)}
+.summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line)}
+.summary>div{padding:var(--xl) var(--md) var(--xl) 0}
+.summary strong{font:400 36px/1.2 var(--display);letter-spacing:-.035em;display:block;margin-bottom:var(--s)}
+small,.note,figcaption{display:block;color:var(--quiet);font-size:13px;line-height:1.55}
+section{padding:var(--xxl) 0 var(--section);border-top:1px solid var(--ink)}
+section>.tag{margin-bottom:var(--md)}
+.between{align-items:flex-end}
+.grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:var(--section);margin-top:var(--xl)}
+.text{display:grid;gap:var(--md);align-content:start}
+.text p{max-width:72ch}
+select{max-width:100%;font:500 16px var(--sans);padding:var(--sm) var(--md);border:1px solid var(--line);border-radius:4px;color:var(--ink);background:var(--layer);min-height:44px}
+label{font-size:14px;display:flex;flex-wrap:wrap;align-items:center;gap:var(--sm)}
+button,select,summary{cursor:pointer}
+select:hover,select:focus-visible{border-color:var(--blue)}
+.legend{display:flex;gap:var(--lg);flex-wrap:wrap;font-size:14px;align-items:center}
+.legend span{display:inline-flex;align-items:center;gap:var(--sm)}
+.legend i{display:inline-block;height:10px;width:10px;background:var(--blue)}
+.legend span:nth-child(2) i{background:var(--gold);border-radius:50%}
+.plot{margin:var(--lg) 0 var(--md)}
+.pair{display:grid;grid-template-columns:68px 1fr;align-items:center;gap:var(--md);padding:var(--sm) 0;border-top:1px solid var(--line)}
+.pair:last-child{border-bottom:1px solid var(--line)}
+.track{display:flex;align-items:center;gap:var(--sm);margin-right:56px;line-height:1.35}
+.bar{height:8px;display:inline-block;background:var(--blue);width:var(--v);max-width:100%;flex-shrink:0}
+.track+.track .bar{background:var(--gold);border-radius:0 6px 6px 0}
+.track span{font:12px/1.4 var(--mono);white-space:nowrap}
+.pair>span{font-size:13px;font-weight:600}
+.blue{color:var(--blue)}
+.gold{color:var(--gold)}
+table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.4}
+td,th{border-bottom:1px solid var(--line);padding:var(--md) var(--sm);text-align:right}
+td{font-variant-numeric:tabular-nums}
+td:first-child,th:first-child{text-align:left;padding-left:0}
+th:last-child,td:last-child{padding-right:0}
+th{font-size:12px;color:var(--quiet);font-weight:600;vertical-align:bottom}
+td:not(:first-child){white-space:nowrap}
+.em{font-weight:600}
+.method{margin:var(--xl) 0 var(--md);padding-left:var(--lg);border-left:3px solid var(--blue);font-size:15px}
+.mini{font-size:14px;color:var(--quiet)}
+.summary b{display:block;font-size:14px}
+.lead{margin-top:var(--md);max-width:78ch;color:var(--quiet)}
+.vitals{display:flex;gap:var(--xl);border-block:1px solid var(--line);padding:var(--lg) 0;flex-wrap:wrap;margin-top:var(--xl)}
+.vitals>div{flex:1;min-width:132px}
+.vitals b{font-size:22px;font-weight:500;letter-spacing:-.025em}
+#detail .note{margin-top:var(--md)}
+#detail h3{margin-bottom:var(--md)}
+#detail p+p{margin-top:var(--md)}
+.sources{display:flex;flex-wrap:wrap;gap:var(--md);font-size:14px;align-items:center}
+details{margin-top:var(--xl);border-top:1px solid var(--line);padding-top:var(--lg)}
+summary{font-weight:600}
+details p,details .sources{margin-top:var(--md)}
+details[open] summary{color:var(--blue)}
+small{margin-top:var(--s)}
+#coverage{margin-top:var(--sm)}
+#market td:first-child,#market th:first-child{white-space:nowrap}
+.smalltable{max-width:620px}
+#offer{display:grid;grid-template-columns:1fr 1fr;gap:var(--xl);margin-top:var(--md)}
+@media(max-width:940px){
+  .grid,.top{grid-template-columns:minmax(0,1fr);gap:var(--xl)}
+  .top{padding:var(--xxl) 0}
+  .top p{max-width:70ch}
+  h1{max-width:650px}
+  .summary{grid-template-columns:1fr 1fr}
+  .summary>div{padding:var(--lg) 0}
+  .summary>div:nth-child(odd){padding-right:var(--lg)}
+}
+@media(max-width:620px){
+  body{padding:0 var(--lg)}
+  header{gap:var(--sm);padding:var(--lg) 0}
+  header,.tag{font-size:11px}
+  .top{gap:var(--lg);padding:var(--xl) 0}
+  .top p,.lead,p{font-size:15px}
+  section{padding:var(--xl) 0 var(--xxl)}
+  .summary strong{font-size:30px}
+  .summary b{font-size:13px}
+  small,.note,figcaption{font-size:12px}
+  .summary{column-gap:var(--sm)}
+  .vitals{display:grid;grid-template-columns:1fr 1fr;gap:var(--md)}
+  .vitals>div{min-width:0}
+  .vitals b{font-size:19px}
+  th,td{font-size:12px;padding:var(--md) var(--s)}
+  th{font-size:11px}
+  .grid{margin-top:var(--lg)}
+  .pair{grid-template-columns:58px 1fr}
+  .pair>span{font-size:12px}
+  #offer{grid-template-columns:minmax(0,1fr)}
+  .wide{display:none}
+  .mini{font-size:13px}
+  .legend{gap:var(--md);font-size:13px}
+  .track span{font-size:11px}
+}
+@media(max-width:370px){
+  body{padding:0 var(--md)}
+  th,td{font-size:11px;padding:var(--sm) 2px}
+  .legend{font-size:12px}
+  #market .mid{display:none}
+}
+@media print{
+  :root{color-scheme:light}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{padding:0}
+  section,table,figure{break-inside:avoid}
+  .grid{display:block}
+  .grid>*+*{margin-top:var(--xl)}
+}
+</style>
+</head>
+<body>
+<header><span><i class="mark" aria-hidden="true"></i> NAS &nbsp; / &nbsp; Oslo Børs</span><span>Norwegian Air Shuttle &nbsp; · &nbsp; Q1 2025 to Q3 2026</span>
+<nav aria-label="Study"><a href="@filesworkbook.html">Workbook</a><a href="@filesmethodology.html">Methodology</a><a href="@filesindex.html">All files</a><a href="https://github.com/smakosh/airline-money">GitHub ↗</a></nav></header>
+<main>
+<div class="top">
+<h1>Revenue was predictable.<br>Earnings were harder.</h1>
+<p><b>No proven options edge.</b> The airline disclosed enough each month to estimate sales closely. Volatile fuel costs and currency movements made profit much harder to forecast.</p>
+</div>
+<div class="summary" id="summary"></div>
+<section>
+<div class="tag">01 &nbsp; / &nbsp; Forecast accuracy</div>
+<div class="between"><h2>Who came closer?</h2>
+<label>Compare <select id="metric"><option value="eps">Basic EPS</option><option value="revenue">Total revenue</option><option value="ticket_n">Norwegian ticket sales</option><option value="fuel_n">Norwegian fuel expense</option><option value="costs">Operating costs</option><option value="ebit">Operating profit</option><option value="pretax">Pre-tax profit</option><option value="net">Net income</option></select></label></div>
+<div class="grid">
+<figure><div class="legend"><span><i></i> Model</span><span><i></i> Analysts</span><span id="unit" class="mini"></span></div>
+<div class="plot" id="plot" role="img"></div>
+<figcaption>Absolute forecast errors. Shorter bars are better. Sources include <a href="https://www.norwegian.com/en/about/company/investor-relations/reports-and-presentations/">quarterly results</a> and <a href="https://www.norwegian.com/en/about/company/investor-relations/analysts/">dated analyst estimates</a>.</figcaption>
+</figure>
+<div id="compare" aria-live="polite"></div>
+</div>
+</section>
+<section>
+<div class="tag">02 &nbsp; / &nbsp; One quarter at a time</div>
+<div class="between"><h2>From flights to profit</h2><label>Quarter <select id="q"></select></label></div>
+<div id="detail" aria-live="polite"></div>
+</section>
+<section>
+<div class="tag">03 &nbsp; / &nbsp; What the flight data added</div>
+<h2>Most of the sales signal came from monthly yields.</h2>
+<div class="grid">
+<div id="variants"></div>
+<div class="text">
+<h3>Before the last monthly release</h3>
+<p id="early"></p>
+<h3>After the release</h3>
+<p id="after"></p>
+<p class="mini">The counts come from <a href="https://www.eurocontrol.int/Economics/DailyTrafficVariation-AOs.html">EUROCONTROL</a>. Their coverage can differ from ticketed departures. The count-free cost model scales by seat kilometres.</p>
+</div>
+</div>
+<details><summary>Check the ticket prices</summary>
+<p>For Norwegian, the estimate subtracts the previous year’s extras per passenger from estimated passenger income per traveller. The comparison divides segment ticket revenue by reported passenger count. The airline rounds passenger counts, so the resulting fare is approximate.</p>
+<p>For Widerøe, monthly yields include government payments. A separate <a href="https://www.regjeringen.no/contentassets/f716b48aa109461487144d6129ca1778/oe-rapport-2025-62-statens-kjop-av-flyruter-i-sor-norge-2558666.pdf#page=16">Norwegian government study, table 2-4</a>, provides route averages for the year to March 2025. These exclude taxes and specified fees. They are a cross-check only. None entered the forecasts.</p>
+<div id="offer"></div>
+</details>
+</section>
+<section>
+<div class="tag">04 &nbsp; / &nbsp; Sensitivity to fuel and currency</div>
+<h2>The timing of fuel purchases matters.</h2>
+<div class="grid">
+<div class="text" id="sensitivity"></div>
+<div class="text" id="timing"></div>
+</div>
+<details><summary>Did the same fuel assumption work in both years?</summary>
+<div id="years" class="grid"></div>
+<p class="mini">The 15-day lag gave the smallest fuel error in 2025, narrowly ahead of zero days. The 30-day lag worked best through Q3 2026. A 45-day lag gave the smallest EPS error in 2025, yet analysts were more accurate that year. All three 2026 reports beat EPS expectations. Three observations give little evidence about how the model handles a miss.</p>
+</details>
+<details><summary>How the cost estimates work</summary>
+<p>Norwegian’s traffic and reported CO₂ per passenger kilometre imply fuel burn at 3.16 kg of CO₂ per kg of fuel. Widerøe uses last year’s same-quarter tonnes per flight. The model combines sampled European jet prices at 325.33 US gallons per tonne, the mean USD exchange rate and each operator’s disclosed fuel hedges. It adds the median gap to booked cost per tonne from up to four earlier quarters, starting in Q4 2024.</p>
+<p>Airport, handling and maintenance costs follow flights at last year’s same-quarter rates. Payroll and other operating expense carry forward one quarter. Aircraft leases, depreciation and amortisation use the prior four-quarter mean. Finance costs, basic shares and perpetual bond charges carry forward one quarter. Tax is a flat 22% on profits and losses. The model includes the <a href="https://www.mfn.se/ob/a/norwegian-air-shuttle/nas-supreme-court-decide-not-to-admit-eu-ets-appeal-b4e77596">NOK 730m estimated legal charge announced in June 2026</a>.</p>
+<p>The timing scenarios apply an earlier physical fuel price while leaving hedge settlement at the current price. The currency scenario estimates the impact of dollar movements on operating liabilities from the previous four quarters. The company’s actual purchase timing and full hedge book are unknown.</p>
+</details>
+</section>
+<section>
+<div class="tag">05 &nbsp; / &nbsp; Earnings day</div>
+<h2>Beating estimates did not guarantee a rising share price.</h2>
+<div class="grid">
+<div id="market"></div>
+<div class="text" id="conclusion"></div>
+</div>
+<p class="mini">This is a historical reconstruction. We used the dates on public releases and kept later results out of each calculation. We designed the model with the outcomes visible. Flight and price archives were collected later and may contain revisions.</p>
+</section>
+</main>
+<footer><span>Retrospective study &nbsp; / &nbsp; 12 December 2026</span><span>NOK throughout unless indicated &nbsp; · &nbsp; Figures rounded for display</span></footer>
+<script>
+const data=@data
+const by=id=>document.getElementById(id)
+const entries=Object.entries(data.panel)
+const count=entries.length
+const fmt=(x,n=0)=>x==null?'·':x.toLocaleString('en-US',{minimumFractionDigits:n,maximumFractionDigits:n}).replace('-','−')
+const signed=(x,n=2)=>(x>0?'+':'')+fmt(x,n)
+const stats=(m,k)=>data.metrics.find(r=>r.method===m&&r.metric===k)
+const sig=(rule)=>data.signals.find(r=>r.rule===rule&&r.metric==='eps')
+const quarter=q=>q.slice(-2)+' '+q.slice(0,4)
+const stamp=s=>new Date(s+'T12:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'})
+const link=(url,word)=>'<a target="_blank" rel="noopener noreferrer" href="'+url+'">'+word+'</a>'
+const table=(heads,rows)=>'<table><thead><tr>'+heads.map(h=>'<th scope="col">'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map((v,i)=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table>'
+const percent=(m,k)=>fmt(stats(m,k).mape,2)+'%'
+const sum=entries.reduce((s,[q,d])=>s+d.units.total,0)
+const revenue=stats('model','revenue')
+const basic=stats('model','eps')
+const earnings=sig('model')
+by('summary').innerHTML=[
+[fmt(sum),'Tracked flights','Norwegian and Widerøe'],
+[percent('model','revenue'),'Average revenue error',revenue.wins_vs_consensus+' of '+count+' closer than analysts'],
+['NOK '+fmt(basic.mae,3),'Average error per share','Analysts missed by NOK '+fmt(stats('consensus','eps').mae,3)],
+[earnings.correct_close+' / '+count,'Stock directions correct','Based on expected EPS surprises']
+].map(([value,label,caption])=>'<div><strong>'+value+'</strong><b>'+label+'</b><small>'+caption+'</small></div>').join('')
+function compare(){
+ const k=by('metric').value, eps=k==='eps', places=eps?3:1
+ const b=stats('model',k), c=stats('consensus',k)
+ const rows=entries.map(([q,d])=>[quarter(q),d.models.model[k],d.models.consensus[k],d.actual[k]])
+ const max=Math.max(b.worst,c.worst)
+ const bar=x=>'<div class="track"><i class="bar" style="--v:'+(100*x/max)+'%"></i><span>'+fmt(x,places)+'</span></div>'
+ by('unit').textContent=eps?'NOK per share':'NOK million'
+ by('plot').innerHTML=rows.map(([q,m,c,a])=>'<div class="pair"><span>'+q+'</span><div>'+bar(Math.abs(m-a))+bar(Math.abs(c-a))+'</div></div>').join('')
+ by('plot').setAttribute('aria-label','Absolute errors in '+by('unit').textContent+'. '+rows.map(([q,m,c,a])=>q+' model '+fmt(Math.abs(m-a),places)+', analysts '+fmt(Math.abs(c-a),places)).join('. '))
+ by('compare').innerHTML=table(['Period','<span class="blue">Model</span>','<span class="gold">Analysts</span>','Actual'],rows.map(([q,m,c,a])=>[q,fmt(m,places),fmt(c,places),'<b>'+fmt(a,places)+'</b>']))+
+ '<p class="method">The model was closer in <b>'+b.wins_vs_consensus+' of '+count+'</b> quarters. Mean absolute error was <b>'+fmt(b.mae,places)+'</b> for the model and <b>'+fmt(c.mae,places)+'</b> for analysts.</p>'+
+ '<p class="mini">'+(k.endsWith('_n')?'Norwegian airline segment only. The analyst sheets report fuel and ticket revenue separately for this business.':k==='costs'?'Operating costs include leases and depreciation. Costs equal revenue less operating profit for both the reported and consensus figures.':'The model uses all three monthly reports. Analysts published their numbers later, before each earnings release.')+'</p>'
+}
+by('metric').addEventListener('change',compare)
+compare()
+by('q').innerHTML=entries.map(([q])=>'<option value="'+q+'">'+quarter(q)+'</option>').reverse().join('')
+function detail(){
+ const q=by('q').value,d=data.panel[q],b=d.models.model,a=d.actual,u=d.units,t=d.timing
+ const cell=(value,label)=>'<div><small>'+label+'</small><b>'+value+'</b></div>'
+ const items=[['fare','Ticket per passenger¹',0],['ticket_n','Ticket sales¹',1],['flight_rev','Passenger + extras',1],['revenue','Total revenue',1],['kt','Fuel used, 1,000 t',1],['fuel','Fuel expense',1],['costs','Operating costs',1],['ebit','Operating profit',1],['net','Net income',1],['eps','Basic EPS, NOK',3]]
+ const pairs=items.map(([k,label,n])=>[label,fmt(b[k],n),fmt(a[k],n),signed(b[k]-a[k],n)])
+ const error=b.ebit-a.ebit, fuel=b.fuel-a.fuel, rest=b.costs-a.costs-fuel
+ by('detail').innerHTML='<div class="vitals">'+cell(fmt(u.norwegian),'Norwegian flights')+cell(fmt(u.wideroe),'Widerøe flights')+cell(stamp(t.traffic_date),'Forecast inputs through')+cell(stamp(t.results),'Earnings release')+cell(t.lead_days+' days','Calendar lead')+'</div>'+
+ '<div class="grid"><div><h3>Group accounts <span class="mini">· NOK million unless stated</span></h3>'+table(['Measure','Model','Actual','Error'],pairs)+'<div class="note">¹ Norwegian segment only. Ticket per passenger is in NOK, before extras. Error equals estimate minus actual. Group passenger income includes public service payments.</div></div>'+
+ '<div><h3>Per tracked flight <span class="mini">· NOK</span></h3>'+table(['Across both operators','Model','Actual'],[['flight_rev','Passengers + extras'],['fuel','Fuel'],['ebit','Operating profit']].map(([k,label])=>[label,fmt(u['forecast_'+k+'_per_flight']),fmt(u['reported_'+k+'_per_flight'])]))+
+ '<p class="note">Group totals divided by '+fmt(u.total)+' tracked flights. Individual routes can differ widely.</p>'+
+ '<p class="method">The operating profit estimate was <b>NOK '+fmt(Math.abs(error),1)+'m '+(error>0?'high':'low')+'</b>. Revenue error contributed '+signed(b.revenue-a.revenue,1)+'m, fuel '+signed(-fuel,1)+'m and remaining costs '+signed(-rest,1)+'m.</p>'+
+ '<p class="mini">The fuel estimate uses '+b.sample_count+' European observations averaging $'+fmt(b.spot,2)+' per gallon and NOK '+fmt(b.nok_usd,2)+' per dollar. Estimated hedged shares were '+fmt(100*b.covered_n,1)+'% for Norwegian and '+fmt(100*b.covered_w,1)+'% for Widerøe.</p></div></div>'+
+ '<details><summary>Sources for '+quarter(q)+'</summary><div class="sources">'+d.filings.map(f=>link(f.release,f.period+' traffic')).join('')+link(t.analysts,'Consensus · '+stamp(t.consensus))+link(t.report,'Financial report')+'</div><div class="sources">Fuel issues '+d.oil.map(r=>link(r.source,stamp(r.issue_date))).join('')+'</div></details>'
+}
+by('q').addEventListener('change',detail)
+detail()
+by('variants').innerHTML=table(['Information used','Revenue','EBIT','EPS'],[['seasonal','Same quarter last year'],['counts','Updated flights only'],['early_no_counts','Two months, no counts'],['early','Two months and counts'],['no_counts','Three months, no counts'],['model','Three months and counts'],['consensus','Analysts']].map(([k,l])=>[l,percent(k,'revenue'),fmt(stats(k,'ebit').mae,1),fmt(stats(k,'eps').mae,3)]))+'<p class="note" id="coverage">Average absolute errors. Revenue in percent, operating profit (EBIT) in NOK million and EPS in NOK.</p>'
+by('early').textContent='Two days after quarter end, estimating the last month from tracked flights cut average revenue error from '+percent('early_no_counts','revenue')+' to '+percent('early','revenue')+'. EPS error rose from NOK '+fmt(stats('early_no_counts','eps').mae,3)+' to '+fmt(stats('early','eps').mae,3)+'.'
+by('after').textContent='Monthly revenue passenger kilometres times estimated yield capture ticket income and extras. The company supplies both numbers. With all three releases, revenue error stayed at '+percent('model','revenue')+' with or without counts.'
+by('offer').innerHTML=[0,7].map(offset=>table(['Widerøe route','Mean NOK','Cap NOK'],data.routes.slice(offset,offset+7).map(r=>[r.origin+' → '+r.destination,fmt(r.mean_ticket_income_nok),fmt(r.cap_nok)]))).join('')
+const diag=(day,key)=>data.diagnostics.find(r=>r.lag_days===day&&r.metric===key)
+by('sensitivity').innerHTML=table(['Price lag','Fuel error','EBIT error','EPS error'],[0,15,30,45].map(day=>[day+' days',fmt(diag(day,'fuel').mape,2)+'%',fmt(diag(day,'ebit').mae,1),fmt(diag(day,'eps').mae,3)]))+'<p class="note">Average absolute errors in percent for fuel, NOK million for operating profit and NOK for EPS. All rows use the same seven quarters. Zero days is the original model.</p>'
+by('years').innerHTML=['2025','2026'].map(y=>{
+ const subset=data.yearly.filter(x=>x.year===y)
+ return '<div><h3>'+y+' · '+subset[0].n+' quarters</h3>'+table(['Price lag','Fuel error','EPS error'],subset.map(x=>[x.lag_days+' days',fmt(x.fuel_mape,2)+'%',fmt(x.eps_mae,3)]).concat([['Analysts','Unavailable',fmt(subset[0].analysts_eps_mae,3)]]))+'<p class="note">Group fuel expense in percent, basic EPS in NOK.</p></div>'
+}).join('')
+const fx=stats('lag_fx','ebit')
+by('timing').innerHTML='<p><b>Exploratory results.</b> We tested the timing of physical fuel prices after seeing the misses. The 30-day case almost tied analysts on EPS. Dropping a single quarter can reverse that advantage.</p><p>Adding a currency adjustment to the 30-day case brought operating profit error to NOK '+fmt(fx.mae,1)+'m versus NOK '+fmt(stats('consensus','ebit').mae,1)+'m for analysts. EPS error rose to NOK '+fmt(stats('lag_fx','eps').mae,3)+'.</p><p class="mini">Fuel quantity error averaged '+percent('model','kt')+'. The larger uncertainty was the price per tonne recorded in the accounts.</p>'
+by('market').innerHTML=table(['Period','Expected<br>surprise','Actual<br>surprise','Open','Close'],entries.map(([q,d])=>[quarter(q),signed(d.market.model_eps_spread,3),signed(d.market.surprise_eps),signed(d.market.open_gap_pct)+'%',signed(d.market.return_pct)+'%']))+
+ '<p class="note">Basic EPS minus analyst consensus in NOK. Both stock returns start at the prior close. Prices come from <a href="https://live.euronext.com/en/popout-page/getHistoricalPrice/NO0010196140-XOSL">Euronext Oslo</a>.</p>'
+const truth=sig('perfect_surprise')
+by('conclusion').innerHTML='<p>The original model called <b>'+earnings.correct_surprise+' of '+count+'</b> EPS surprises correctly. Always expecting a beat would have got '+earnings.above_actual+' right. The model’s signal matched '+earnings.correct_open+' opening moves and '+earnings.correct_close+' closing moves.</p><p>Even the actual surprise matched the direction at the close only <b>'+truth.correct_close+' times</b>. In Q3 2025, EPS beat by NOK 0.18. Shares opened 3.55% higher and closed 4.89% lower.</p><p class="mini">Seven events are a small sample. Historical option bid and ask prices, implied moves, liquidity, spreads and trading costs were unavailable in this study. No options return is inferred.</p>'
+</script>
+</body>
+</html>

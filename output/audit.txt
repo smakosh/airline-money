@@ -1,0 +1,10 @@
+1004 complete calendar days. 484,833 tracked IFR flights in seven scored quarters.
+All 66 monthly operator rows matched to 11 quarters. Reconciled capacity, traffic, income statements and basic EPS within rounding and preliminary reporting differences.
+Included the Q2 and Q3 2024 operating joint venture losses. Q3 2024 lease and depreciation were 1,443.8 on the statement (used as the model input) and 1,444.6 in the segment note (used to reconcile EBIT), in NOK millions.
+Every main input date precedes the analyst snapshot, the reference close and the earnings release. Early estimates precede the final monthly report.
+The two snapshots reproduced with unavailable observations removed for each quarter. No-count cases reproduced after deleting flight counts.
+Yearly fuel, operating profit and EPS errors reconcile to the seven-quarter totals for all four price lags.
+123 sets of absolute errors checked. Largest full-model revenue error was 0.3494%.
+PDF identifiers and release timestamps matched for 44 documents. All scored quarterly values agreed across the media and investor relations copies.
+The 47 sampled price and date labels were present in their source documents. Verified the advance ETS charge announcement.
+1,420 overlapping operator-day observations matched the dated prior-year comparison columns. This cannot exclude revisions before archiving.

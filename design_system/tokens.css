@@ -1,0 +1,22 @@
+:root {
+  color-scheme:light dark;
+  --paper:light-dark(#fafaf7,#10161e);
+  --layer:light-dark(#f0f2f2,#19222e);
+  --ink:light-dark(#12253b,#eff3f8);
+  --quiet:light-dark(#506070,#afbdcb);
+  --line:light-dark(#cfd6dd,#3c4956);
+  --blue:light-dark(#1250be,#7eb5ff);
+  --gold:light-dark(#955205,#f2b364);
+  --warning:light-dark(#ae3433,#ff9792);
+  --dim:light-dark(#e8ecf1,#273340);
+  --s:4px;
+  --sm:8px;
+  --md:12px;
+  --lg:16px;
+  --xl:24px;
+  --xxl:32px;
+  --section:48px;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --display:Georgia,"Times New Roman",serif;
+  --mono:ui-monospace,"SFMono-Regular",Menlo,monospace;
+}

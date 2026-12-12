@@ -1,0 +1,15 @@
+file,source
+euro2024.xlsx,https://www.eurocontrol.int/Economics/Download/2024/2024-Aircraft_Operators.xlsx
+euro2025.json,https://www.eurocontrol.int/Economics/JSON/2025/20251231_tfc_ao_data.json
+euro.json,https://www.eurocontrol.int/Economics/tfc_ao_data.json
+fxall.csv,https://data.norges-bank.no/api/data/EXR/B.USD.NOK.SP?format=csv&startPeriod=2023-12-01&endPeriod=2026-09-30&locale=en
+fot.pdf,https://www.regjeringen.no/contentassets/f716b48aa109461487144d6129ca1778/oe-rapport-2025-62-statens-kjop-av-flyruter-i-sor-norge-2558666.pdf
+prices.json,https://live.euronext.com/en/popout-page/getHistoricalPrice/NO0010196140-XOSL
+ets.html,https://www.mfn.se/ob/a/norwegian-air-shuttle/nas-supreme-court-decide-not-to-admit-eu-ets-appeal-b4e77596
+mirror/2025Q1.pdf,https://www.norwegian.com/globalassets/ip/documents/about-us/company/investor-relations/reports-and-presentations/quarterly-results/2025/norwegian-q1-2025-report.pdf
+mirror/2025Q2.pdf,https://www.norwegian.com/globalassets/ip/documents/about-us/company/investor-relations/reports-and-presentations/quarterly-results/2025/norwegian-q2-2025-report.pdf
+mirror/2025Q3.pdf,https://www.norwegian.com/globalassets/ip/documents/about-us/company/investor-relations/reports-and-presentations/quarterly-results/2025/norwegian-q3-2025-report.pdf
+mirror/2025Q4.pdf,https://www.norwegian.com/globalassets/ip/documents/about-us/company/investor-relations/reports-and-presentations/quarterly-results/2025/norwegian-q4-2025-report.pdf
+mirror/2026Q1.pdf,https://www.norwegian.com/globalassets/ip/documents/about-us/company/investor-relations/reports-and-presentations/quarterly-results/2026/norwegian-q1-2026-report.pdf
+mirror/2026Q2.pdf,https://www.norwegian.com/globalassets/ip/documents/about-us/company/investor-relations/reports-and-presentations/quarterly-results/2026/norwegian-q2-2026-report.pdf
+mirror/2026Q3.pdf,https://www.norwegian.com/globalassets/ip/documents/about-us/company/investor-relations/reports-and-presentations/quarterly-results/2026/norwegian-q3-2026-report.pdf
